@@ -183,6 +183,21 @@
   .call-float:hover + .call-tooltip { opacity: 1; }
   @media (max-width: 768px) { .call-tooltip { display: none; } }
 
+  /* mobile-fit-v1: never allow sideways scrolling */
+  html, body { overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  section, .trust-bar, footer { max-width: 100%; overflow-x: clip; }
+  @media (max-width: 768px) {
+    .js .reveal-left, .js .reveal-right { transform: translateY(30px); }
+    .js .reveal-left.in, .js .reveal-right.in { transform: none; }
+  }
+  /* Call button: own colour + glowing ring like WhatsApp */
+  .call-float { background: linear-gradient(145deg, #F2A38F, #D9727E) !important; border: none !important; box-shadow: 0 6px 24px rgba(217,114,126,.5) !important; }
+  .call-float::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #E58A86; animation: ring 2.4s ease-out infinite .6s; pointer-events: none; }
+  .call-float .pet-ear { background: #7A4E3E; }
+  .call-float .nose-dot { border-color: #fff; }
+  .call-tooltip { background: #D9727E; }
+
   /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
