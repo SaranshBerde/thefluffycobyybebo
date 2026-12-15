@@ -39,6 +39,21 @@
     pointer-events: none;
   }
   #loader.hide { opacity: 0; visibility: hidden; }
+  .peek-loader { width: 220px; height: 220px; position: relative; }
+  .peek-loader svg { width: 100%; height: 100%; overflow: visible; }
+  .peek-ring { transform-origin: 100px 100px; animation: ringSpin 8s linear infinite; }
+  .pk-dog { animation: pkDog 2.8s ease-in-out infinite; }
+  .pk-cat { animation: pkCat 2.8s ease-in-out infinite; }
+  @keyframes pkDog { 0%,8% { transform: translateY(60px); } 22%,58% { transform: translateY(0); } 72%,100% { transform: translateY(60px); } }
+  @keyframes pkCat { 0%,30% { transform: translateY(60px); } 44%,82% { transform: translateY(0); } 94%,100% { transform: translateY(60px); } }
+  .pk-ear-l, .pk-ear-r { transform-box: fill-box; transform-origin: 50% 0%; animation: pkEar 1.4s ease-in-out infinite; }
+  .pk-ear-r { animation-delay: .2s; }
+  @keyframes pkEar { 0%,70%,100% { transform: rotate(0); } 80% { transform: rotate(-9deg); } 90% { transform: rotate(6deg); } }
+  .pk-blink { transform-box: fill-box; transform-origin: center; animation: blink 2.8s infinite; }
+  .pk-heart { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pkHeart 2.8s ease-out infinite; }
+  @keyframes pkHeart { 0%,44% { opacity: 0; transform: translateY(8px) scale(.4); } 52% { opacity: 1; transform: translateY(0) scale(1.1); } 64% { opacity: 1; transform: translateY(-6px) scale(1); } 76%,100% { opacity: 0; transform: translateY(-16px) scale(.9); } }
+  .pk-spark { transform-box: fill-box; transform-origin: center; animation: sparkle 1.8s ease-in-out infinite; }
+  .pk-spark.s2 { animation-delay: .9s; }
   .snip-loader { width: 210px; height: 210px; position: relative; }
   .snip-loader svg { width: 100%; height: 100%; overflow: visible; }
   .snip-ring { transform-origin: 100px 100px; animation: ringSpin 8s linear infinite; }
@@ -626,30 +641,40 @@
 
 <!-- ================= SHIH TZU LOADER ================= -->
 <div id="loader" role="status" aria-live="polite">
-  <div class="snip-loader" aria-hidden="true">
+  <div class="peek-loader" aria-hidden="true">
     <svg viewBox="0 0 200 200">
+      <defs><clipPath id="peekClip"><rect x="0" y="0" width="200" height="134"/></clipPath></defs>
       <circle cx="100" cy="100" r="86" fill="#F5E6DC"/>
-      <circle cx="100" cy="100" r="86" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-dasharray="2 11" stroke-linecap="round" class="snip-ring"/>
-      <g class="bub b1"><circle cx="46" cy="150" r="9" fill="#fff" stroke="#E8A898" stroke-width="2"/><circle cx="43" cy="147" r="2.5" fill="#E8A898" opacity=".6"/></g>
-      <g class="bub b2"><circle cx="150" cy="156" r="7" fill="#fff" stroke="#C9A96E" stroke-width="2"/><circle cx="148" cy="154" r="2" fill="#C9A96E" opacity=".6"/></g>
-      <g class="bub b3"><circle cx="128" cy="166" r="5" fill="#fff" stroke="#E8A898" stroke-width="1.8"/></g>
-      <g class="bub b4"><circle cx="64" cy="168" r="6" fill="#fff" stroke="#C9A96E" stroke-width="1.8"/></g>
-      <path class="tuft t1" d="M92 60 q4 -10 9 -4 q3 -6 7 0 q2 6 -6 7 q-7 2 -10 -3z" fill="#C8AE8E"/>
-      <path class="tuft t2" d="M110 52 q5 -9 10 -3 q4 -5 7 1 q1 7 -7 7 q-7 1 -10 -5z" fill="#D9C29C"/>
-      <path class="tuft t3" d="M78 54 q4 -9 9 -3 q4 -5 7 1 q1 6 -6 7 q-7 1 -10 -5z" fill="#B89670"/>
-      <g class="arm a1">
-        <path d="M97 103 L150 48 Q157 42 153 51 L105 108 Z" fill="#D9DCE1" stroke="#8B8F98" stroke-width="1.2"/>
-        <path d="M98 104 L80 128" stroke="#C9A96E" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="72" cy="139" r="13" fill="none" stroke="#C9A96E" stroke-width="7"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-dasharray="2 11" stroke-linecap="round" class="peek-ring"/>
+      <g clip-path="url(#peekClip)">
+        <g class="pk-dog">
+          <g class="pk-ear-l"><ellipse cx="50" cy="100" rx="11" ry="22" fill="#9B7A55" transform="rotate(18 50 100)"/><ellipse cx="47" cy="114" rx="8" ry="9" fill="#5B4330" transform="rotate(18 47 114)"/></g>
+          <g class="pk-ear-r"><ellipse cx="94" cy="100" rx="11" ry="22" fill="#9B7A55" transform="rotate(-18 94 100)"/><ellipse cx="97" cy="114" rx="8" ry="9" fill="#5B4330" transform="rotate(-18 97 114)"/></g>
+          <circle cx="72" cy="112" r="26" fill="#E3CFA8"/>
+          <path d="M72 86 C66 94 66 104 69 112 L75 112 C78 104 78 94 72 86Z" fill="#FBF3E6"/>
+          <ellipse cx="72" cy="124" rx="13" ry="10" fill="#FBF3E6"/>
+          <g class="pk-blink"><circle cx="62" cy="109" r="4" fill="#1F140D"/><circle cx="82" cy="109" r="4" fill="#1F140D"/><circle cx="63.4" cy="107.6" r="1.3" fill="#fff"/><circle cx="83.4" cy="107.6" r="1.3" fill="#fff"/></g>
+          <ellipse cx="72" cy="119" rx="5" ry="3.8" fill="#1F140D"/>
+          <path d="M68 126 q4 8 8 0z" fill="#EC8FA7"/>
+          <path d="M64 88 l8 -6 8 6 -8 3z" fill="#F29BC0"/><circle cx="72" cy="86" r="2.6" fill="#E07AA8"/>
+          <ellipse cx="58" cy="134" rx="8" ry="5" fill="#E3CFA8"/><ellipse cx="86" cy="134" rx="8" ry="5" fill="#E3CFA8"/>
+        </g>
+        <g class="pk-cat">
+          <g class="pk-ear-l"><path d="M110 104 L114 78 L128 96Z" fill="#F4EAD8" stroke="#D9C29C" stroke-width="1.5"/><path d="M114 98 L116 85 L123 95Z" fill="#F7B6C8"/></g>
+          <g class="pk-ear-r"><path d="M154 104 L150 78 L136 96Z" fill="#F4EAD8" stroke="#D9C29C" stroke-width="1.5"/><path d="M150 98 L148 85 L141 95Z" fill="#F7B6C8"/></g>
+          <circle cx="132" cy="114" r="24" fill="#F4EAD8" stroke="#D9C29C" stroke-width="1.5"/>
+          <g class="pk-blink"><ellipse cx="123" cy="112" rx="3.6" ry="4.2" fill="#1F140D"/><ellipse cx="141" cy="112" rx="3.6" ry="4.2" fill="#1F140D"/><circle cx="124.2" cy="110.6" r="1.2" fill="#fff"/><circle cx="142.2" cy="110.6" r="1.2" fill="#fff"/></g>
+          <path d="M129 119 l3 2.5 3 -2.5z" fill="#E8A898"/>
+          <path d="M132 121.5 q-3 4 -6 2 M132 121.5 q3 4 6 2" stroke="#8B5E52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M112 118 h-12 M112 122 l-11 3 M152 118 h12 M152 122 l11 3" stroke="#B89670" stroke-width="1.1" stroke-linecap="round"/>
+          <ellipse cx="119" cy="134" rx="7" ry="5" fill="#F4EAD8" stroke="#D9C29C" stroke-width="1.2"/><ellipse cx="145" cy="134" rx="7" ry="5" fill="#F4EAD8" stroke="#D9C29C" stroke-width="1.2"/>
+        </g>
       </g>
-      <g class="arm a2">
-        <path d="M103 103 L50 48 Q43 42 47 51 L95 108 Z" fill="#E9EBEE" stroke="#8B8F98" stroke-width="1.2"/>
-        <path d="M102 104 L120 128" stroke="#D9727E" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="128" cy="139" r="13" fill="none" stroke="#D9727E" stroke-width="7"/>
-      </g>
-      <circle cx="100" cy="104" r="4.5" fill="#3B2416"/>
-      <path class="spark s1" d="M160 78 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#C9A96E"/>
-      <path class="spark s2" d="M38 86 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#E8A898"/>
+      <rect x="30" y="132" width="140" height="12" rx="6" fill="#C9A96E"/>
+      <rect x="30" y="132" width="140" height="4" rx="2" fill="#E0C48F"/>
+      <path class="pk-heart" d="M100 70 c-4 -6 -12 -2 -8 4 l8 8 8 -8 c4 -6 -4 -10 -8 -4z" fill="#E5484D"/>
+      <path class="pk-spark s1" d="M162 64 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#C9A96E"/>
+      <path class="pk-spark s2" d="M36 72 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#E8A898"/>
     </svg>
   </div>
   <div class="loader-text">Getting <em>fluffy</em><span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></div>
@@ -1160,7 +1185,7 @@
   /* ---------- Loader ---------- */
   const loader = document.getElementById("loader");
   const start = Date.now();
-  const MIN_SHOW = 1400; // ms – lets the pup do a few bounces
+  const MIN_SHOW = 1900; // ms – lets the pup do a few bounces
   let hidden = false;
   function hideLoader() {
     if (hidden) return;
