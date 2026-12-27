@@ -952,6 +952,19 @@
   a.trust-link .ti-arrow-up-right { font-size: .85em; opacity: .6; }
   a.why-link { display: block; }
   a.why-link:active, a.trust-link:active { opacity: .7; }
+
+  /* ===== rating-v5: rating tappable everywhere ===== */
+  a.reviews-score-link { display: block; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+  a.reviews-score-link:active { opacity: .75; }
+  @media (max-width: 768px) {
+    .hero-visual { position: relative; }
+    .hero-visual .hero-badge { display: flex !important; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 2px;
+      padding: 9px 16px; gap: 10px; border-radius: 999px; z-index: 5; }
+    .hero-visual .hero-badge-icon { font-size: 1.15rem !important; }
+    .hero-visual .hero-badge-text { font-size: .74rem; display: flex; align-items: baseline; gap: 6px; }
+    .hero-visual .hero-badge-text strong { font-size: .9rem; }
+    .hero-scene { margin-bottom: 14px; }
+  }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1276,9 +1289,11 @@
   </div>
 
   <div class="reviews-cta reveal-zoom">
+<a class="reviews-score-link" href="https://www.google.com/maps/search/?api=1&amp;query=The+Fluffy+Co+byy+BeBo&amp;query_place_id=ChIJj-f9PiDJ5zsRASxaYrqwTGY" target="_blank" rel="noopener" aria-label="Read our 4.9 star reviews on Google">
     <div class="reviews-score"><span class="count-up" data-to="4.9" data-dec="1">4.9</span></div>
     <div class="reviews-stars" aria-label="4.9 out of 5 stars">★★★★★</div>
     <div class="reviews-source">from <strong><span class="count-up" data-to="31" data-dec="0">31</span> Google reviews</strong></div>
+    </a>
     <div class="hero-btns">
       <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=The+Fluffy+Co+byy+BeBo&query_place_id=ChIJj-f9PiDJ5zsRASxaYrqwTGY" target="_blank" rel="noopener"><i class="ti ti-brand-google" aria-hidden="true"></i> Read our Google Reviews</a>
       <a class="btn-outline" href="https://search.google.com/local/writereview?placeid=ChIJj-f9PiDJ5zsRASxaYrqwTGY" target="_blank" rel="noopener"><i class="ti ti-pencil" aria-hidden="true"></i> Leave a Review</a>
