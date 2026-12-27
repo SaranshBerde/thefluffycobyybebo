@@ -980,6 +980,14 @@
     .nav-links li a { display: block; padding: 14px 24px; font-size: .85rem; }
     .nav-cta { margin: 8px 20px; text-align: center; display: block; }
   }
+
+  /* ===== fit-v8: no badge over the drawing on phones, tidy strip ===== */
+  @media (max-width: 768px) {
+    .hero-visual .hero-badge { display: none !important; }
+    .hero-scene { margin-bottom: 4px; }
+    a.trust-link .ti-arrow-up-right { display: none; }
+    .trust-item { min-width: 0; }
+  }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
