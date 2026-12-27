@@ -965,6 +965,12 @@
     .hero-visual .hero-badge-text strong { font-size: .9rem; }
     .hero-scene { margin-bottom: 14px; }
   }
+
+  /* ===== revbtn-v6: review buttons visible on phones ===== */
+  @media (max-width: 768px) {
+    .reviews-cta .hero-btns { display: grid !important; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
+    .reviews-cta .hero-btns a { justify-content: center; width: 100%; padding: 14px 16px !important; }
+  }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
