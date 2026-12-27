@@ -971,6 +971,15 @@
     .reviews-cta .hero-btns { display: grid !important; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
     .reviews-cta .hero-btns a { justify-content: center; width: 100%; padding: 14px 16px !important; }
   }
+
+  /* ===== nav-v7: menu button below 1000px so the menu never runs off ===== */
+  @media (max-width: 1000px) {
+    .hamburger { display: flex; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--warm-white); flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid rgba(201,163,110,0.2); padding: 12px 0; box-shadow: 0 8px 24px rgba(59,36,22,0.08); }
+    .nav-links.open { display: flex; animation: tabIn 0.3s ease; }
+    .nav-links li a { display: block; padding: 14px 24px; font-size: .85rem; }
+    .nav-cta { margin: 8px 20px; text-align: center; display: block; }
+  }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
